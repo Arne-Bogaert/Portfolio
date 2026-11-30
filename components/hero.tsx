@@ -1,5 +1,5 @@
 import { siteConfig } from '@/lib/config';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ChevronDown, Download } from 'lucide-react';
 
 // Refined code particles with better visual hierarchy
 const codeParticles = [
@@ -22,7 +22,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
       
       {/* Animated code particles */}
-      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden" aria-hidden="true">
         {codeParticles.map((item, index) => (
           <div
             key={index}
@@ -86,18 +86,28 @@ export function Hero() {
           </a>
         </div>
 
-        {/* CTA Button */}
-        <a
-          href="#projects"
-          className="group mt-12 inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 text-sm font-semibold text-background transition-all duration-300 hover:bg-foreground/90 hover:shadow-xl hover:shadow-foreground/20"
-        >
-          View My Work
-          <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-        </a>
+        {/* CTA Buttons */}
+        <div className="mt-12 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+          <a
+            href="#projects"
+            className="group inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 text-sm font-semibold text-background transition-all duration-300 hover:bg-foreground/90 hover:shadow-xl hover:shadow-foreground/20 active:scale-[0.98]"
+          >
+            View my work
+            <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+          </a>
+          <a
+            href={siteConfig.cvUrl}
+            download="Arne-Bogaert-CV.pdf"
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-foreground/80 px-8 py-[14px] text-sm font-semibold text-foreground transition-all duration-300 hover:bg-foreground hover:text-background active:scale-[0.98]"
+          >
+            <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            Download CV
+          </a>
+        </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
         <ChevronDown className="h-6 w-6 text-muted-foreground" />
       </div>
     </section>

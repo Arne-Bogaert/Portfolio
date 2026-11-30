@@ -128,9 +128,9 @@ export function Contact() {
                   <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
                     <CheckCircle className="h-10 w-10 text-primary" />
                   </div>
-                  <h4 className="mb-2 text-2xl font-bold text-foreground">Message Sent!</h4>
+                  <h4 className="mb-2 text-2xl font-bold text-foreground">Message sent</h4>
                   <p className="text-muted-foreground">
-                    {"Thanks for reaching out. I'll get back to you soon!"}
+                    {"Thanks for reaching out. I'll get back to you soon."}
                   </p>
                 </div>
               ) : (
@@ -170,7 +170,7 @@ export function Contact() {
                     />
                   </div>
                   {error && (
-                    <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+                    <div role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
                       {error}
                     </div>
                   )}

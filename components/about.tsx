@@ -80,6 +80,23 @@ export function About() {
               </div>
             </div>
 
+            {/* Tech Stack */}
+            <div>
+              <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--section-muted)]">
+                Tech stack
+              </h3>
+              <ul className="flex flex-wrap gap-2">
+                {siteConfig.skills.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className="rounded-md border border-[var(--section-border)] bg-[var(--section-card)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--section-fg)]"
+                  >
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Interests Grid */}
             <div>
               <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-[var(--section-muted)]">

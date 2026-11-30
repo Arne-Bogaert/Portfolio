@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/lib/config';
 import {
   Github,
@@ -25,6 +25,30 @@ interface Project {
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [startIndex, setStartIndex] = useState(0);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  const openProject = (project: Project) => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setSelectedProject(project);
+  };
+
+  // Modal: close on Escape, lock page scroll, move focus in and restore it after
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    closeButtonRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      lastFocusedRef.current?.focus();
+    };
+  }, [selectedProject]);
 
   const allProjects = siteConfig.projects as Project[];
   const totalProjects = allProjects.length;
@@ -87,7 +111,15 @@ export function Projects() {
                   <article
                     key={`${project.title}-${index}`}
                     className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--section-border)] bg-[var(--section-card)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => openProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openProject(project);
+                      }
+                    }}
+                    tabIndex={0}
+                    aria-label={`Open details for ${project.title}`}
                   >
                     {/* Project Image */}
                     <div className="relative aspect-[16/10] overflow-hidden">
@@ -95,8 +127,9 @@ export function Projects() {
                         <>
                           <Image
                             src={project.image}
-                            alt={project.title}
+                            alt={`Screenshot of ${project.title}`}
                             fill
+                            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                           {/* Gradient Overlay */}
@@ -109,7 +142,7 @@ export function Projects() {
                       )}
                       
                       {/* Quick Action Buttons - Visible on Hover */}
-                      <div className="absolute right-3 top-3 flex gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                      <div className="absolute right-3 top-3 flex gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
@@ -233,12 +266,14 @@ export function Projects() {
             <div className="mt-8 flex justify-center gap-4 md:hidden">
               <button
                 onClick={prevProject}
+                aria-label="Previous project"
                 className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--section-border)] bg-[var(--section-card)] text-[var(--section-fg)] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={nextProject}
+                aria-label="Next project"
                 className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--section-border)] bg-[var(--section-card)] text-[var(--section-fg)] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -255,6 +290,9 @@ export function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
             className="relative max-h-[90vh] w-full max-w-2xl overflow-auto rounded-3xl bg-card p-0 shadow-2xl animate-in zoom-in-95 duration-300"
             onClick={(e) => e.stopPropagation()}
           >
@@ -263,8 +301,9 @@ export function Projects() {
               <div className="relative aspect-video overflow-hidden">
                 <Image
                   src={selectedProject.image}
-                  alt={selectedProject.title}
+                  alt={`Screenshot of ${selectedProject.title}`}
                   fill
+                  sizes="(min-width: 672px) 672px, 100vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
@@ -273,6 +312,7 @@ export function Projects() {
 
             {/* Close Button */}
             <button
+              ref={closeButtonRef}
               onClick={() => setSelectedProject(null)}
               className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-foreground/80 text-background transition-all hover:bg-foreground hover:scale-110"
               aria-label="Close modal"
@@ -282,7 +322,10 @@ export function Projects() {
 
             {/* Modal Content */}
             <div className="p-8">
-              <h3 className="mb-4 text-3xl font-bold text-foreground">
+              <h3
+                id="project-modal-title"
+                className="mb-4 text-3xl font-bold text-foreground"
+              >
                 {selectedProject.title}
               </h3>
 

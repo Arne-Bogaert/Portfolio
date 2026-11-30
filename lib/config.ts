@@ -10,17 +10,19 @@ export const siteConfig = {
   roleSecondary: 'Fullstack Web Developer',
   email: 'arnebogaert81@gmail.com',
   location: 'Belgium',
+  cvUrl: '/cv/Arne-Bogaert-CV.pdf',
+  siteUrl: 'https://arnebogaert.vercel.app',
 
   // About Section
   about: {
     intro:
-      "I'm a developer passionate about pixel-perfect Web Development and Ai & Data Engineering.",
+      "I'm a developer passionate about pixel-perfect web development and AI & data engineering.",
     description:
       'My favorite work lies at the intersection of design and development, creating experiences that not only look great but are meticulously built for performance and usability.',
     currentRole:
-      "Currently, I'm a student at HoGent where i am learning everything i need to know for honing my skills",
+      "Currently, I'm studying Applied Computer Science at HoGent, and I teach kids to code as a teacher at Codefever.",
     interests:
-      'In my spare time, I enjoy making music, reading books, exploring new technologies and playing chess ',
+      'In my spare time, I enjoy making music, reading books, exploring new technologies and playing chess.',
   },
 
   // Social Links
@@ -39,37 +41,42 @@ export const siteConfig = {
 
   // Skills/Tech Stack
   skills: [
+    { name: 'Python', category: 'Languages' },
     { name: 'JavaScript', category: 'Languages' },
     { name: 'TypeScript', category: 'Languages' },
-    { name: 'Python', category: 'Languages' },
     { name: 'Java', category: 'Languages' },
+    { name: 'SQL', category: 'Languages' },
     { name: 'React', category: 'Frontend' },
     { name: 'Next.js', category: 'Frontend' },
+    { name: 'Astro', category: 'Frontend' },
     { name: 'Tailwind CSS', category: 'Frontend' },
     { name: 'Node.js', category: 'Backend' },
-    { name: 'PostgreSQL', category: 'Database' },
-    { name: 'Docker', category: 'DevOps' },
+    { name: 'SQL Server', category: 'Data' },
+    { name: 'pandas', category: 'Data' },
+    { name: 'scikit-learn', category: 'Data' },
+    { name: 'Power BI', category: 'Data' },
+    { name: 'Docker', category: 'Tools' },
+    { name: 'Linux', category: 'Tools' },
     { name: 'Git', category: 'Tools' },
-    { name: 'Scratch', category: 'Tools' },
   ],
 
   // Experience - Timeline automatically sorts by startYear (descending)
   // Add new experiences and they will appear in the correct chronological order
   experiences: [
     {
-      company: 'Hogent',
+      company: 'HoGent',
       companyUrl: 'https://hogent.be',
       role: 'Student',
       startYear: 2023,
       endYear: null, // null means "Present"
-      description: 'Currently studying applied computer science at Hogent',
+      description: 'Currently studying Applied Computer Science at HoGent.',
       technologies: [
         'React',
         'TypeScript',
         'Node.js',
         'MySQL',
         'Java',
-        'Javascript',
+        'JavaScript',
         'Bash',
         'Next.js',
       ],
@@ -78,12 +85,30 @@ export const siteConfig = {
     {
       company: 'Codefever',
       companyUrl: 'https://codefever.be/nl',
-      role: 'Assistent Teacher',
+      role: 'Teacher',
       startYear: 2026,
       endYear: null, // null means "Present"
       description:
-        'Assistant teacher for Codefever, Codefever is a platform that organises coding lessons for kids to learn in an interactive manner. I help teaching Scratch, HTML/CSS, Javascript and Python',
-      technologies: ['Javascript', 'Python', 'HTML', 'CSS', 'Scratch'],
+        'Promoted from assistant to teacher at Codefever. I now lead my own coding classes for kids, teaching Scratch, Minecraft Education, HTML/CSS, JavaScript and Python.',
+      technologies: [
+        'Scratch',
+        'Minecraft Education',
+        'HTML',
+        'CSS',
+        'JavaScript',
+        'Python',
+      ],
+      logo: '/logos/codeFever logo.png',
+    },
+    {
+      company: 'Codefever',
+      companyUrl: 'https://codefever.be/nl',
+      role: 'Assistant Teacher',
+      startYear: 2025,
+      endYear: 2026,
+      description:
+        'Assistant teacher at Codefever, a platform that organises interactive coding lessons for kids. I helped teach Scratch, HTML/CSS, JavaScript and Python.',
+      technologies: ['Scratch', 'HTML', 'CSS', 'JavaScript', 'Python'],
       logo: '/logos/codeFever logo.png',
     },
   ],
@@ -91,6 +116,24 @@ export const siteConfig = {
   // Projects - First 3 projects will be displayed as featured cards
   // Simply add/remove projects from this array - the first 3 are shown as main cards
   projects: [
+    {
+      title: 'Data Engineering Project',
+      summary:
+        'ETL pipeline and data warehouse for sustainable mobility data at HoGent',
+      fullDescription:
+        "Team project (3 students, 6 Scrum sprints) supporting HoGent's climate-neutrality goal. We built an ETL pipeline and star-schema data warehouse in SQL Server that combines cycling counters, Blue Bike, NMBS train data, weather (RMI) and mobility surveys, with validation before every load. On top of it: pandas and machine-learning analyses, Power BI reports, a Flask REST API and a Streamlit forecasting dashboard that answers voice or text questions using an LLM.",
+      technologies: [
+        'Python',
+        'SQL Server',
+        'pandas',
+        'scikit-learn',
+        'Power BI',
+        'Flask',
+        'Streamlit',
+      ],
+      githubUrl: 'https://github.com/Arne-Bogaert/Data-Engineering-Project',
+      image: '/projects/data-engineering.png',
+    },
     {
       title: 'RS Projects Website',
       summary: 'Custom designed photography portfolio website',
@@ -115,7 +158,7 @@ export const siteConfig = {
       title: 'KingDomino',
       summary: 'A full Java implementation of the Kingdomino boardgame',
       fullDescription:
-        'An online boardgame called Kingdomino made in Java for a school project, It is entirely written in Java and JavaFx for the visuals. Also includes extensive Javadoc',
+        'An online boardgame called Kingdomino made in Java for a school project. It is entirely written in Java and JavaFx for the visuals. Also includes extensive Javadoc',
       technologies: ['Java', 'JavaFX'],
       githubUrl: 'https://github.com/Arne-Bogaert/KingDomino',
       image: '/projects/kingdomino.webp',
@@ -136,7 +179,7 @@ export const siteConfig = {
       title: 'AI Learns Flappy Bird',
       summary: 'Flappy Bird learns to play using NEAT AI',
       fullDescription:
-        'Using the NEAT framework i developed a machine learning model that trains itself to learn the popular game Flappy Bird',
+        'Using the NEAT framework, I developed a machine learning model that trains itself to learn the popular game Flappy Bird',
       technologies: ['Python', 'NEAT', 'PyGame'],
       githubUrl: 'https://github.com/Arne-Bogaert/Flappy-Bird-AI',
       image: '/projects/FlappyBird.webp',
